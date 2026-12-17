@@ -114,9 +114,9 @@ if (graphicsGrid) {
         group.className = "graphics-group";
 
         graphics.forEach((file, index) => {
-            const path = file.startsWith("https://")
-    ? file
-    : "./assests/jalokVideos/" + file;
+            path = file.startsWith("https://")
+            ? file
+            : "./assests/jalokVideos/" + file;
 
             const card = document.createElement("article");
             card.className = "graphic-card";

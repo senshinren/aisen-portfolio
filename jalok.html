@@ -799,7 +799,9 @@ function openVideo(path, title) {
     };
 
     // Resolve correct file path
-    const videoURL = new URL(path, window.location.href).href;
+    const videoURL = path.startsWith("https://")
+    ? path
+    : new URL(path, window.location.href).href;
 
     console.log("Loading video:", videoURL);
 
