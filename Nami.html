@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Nami | Aisen Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="nami-showcase">
+
+        <a href="index.html" class="nami-back">
+            ← BACK TO PROFILE
+        </a>
+
+        <div class="nami-heading">
+            <span>SELECTED CLIENT PROJECT</span>
+            <h1>COACH NAMI<span>.</span></h1>
+            <p>GRAPHIC DESIGN • VIDEO EDITING</p>
+        </div>
+
+        <!-- GRAPHIC DESIGN FIRST -->
+        <div class="nami-section">
+            <h2>GRAPHIC DESIGN<span>.</span></h2>
+            <p class="nami-subtitle">SELECTED CREATIVE WORKS</p>
+
+            <div class="nami-graphics">
+                <img src="assests/image/CoachNami/Graphic1Nami.png" alt="Coach Nami Graphic 1">
+                <img src="assests/image/CoachNami/Graphic2Nami.png" alt="Coach Nami Graphic 2">
+                <img src="assests/image/CoachNami/Graphic3Nami.png" alt="Coach Nami Graphic 3">
+                <img src="assests/image/CoachNami/Graphic4Nami.png" alt="Coach Nami Graphic 4">
+            </div>
+        </div>
+
+        <!-- VIDEO EDITING SECOND -->
+        <div class="nami-section">
+            <h2>VIDEO EDITING<span>.</span></h2>
+            <p class="nami-subtitle">SELECTED VIDEO WORKS</p>
+
+            <div class="nami-video-grid">
+
+                <div class="nami-video horizontal">
+                    <video controls preload="metadata">
+                        <source src="assests/image/CoachNami/Video1Nami.mp4" type="video/mp4">
+                    </video>
+                    <span>01 — HORIZONTAL VIDEO</span>
+                </div>
+
+                <div class="nami-video">
+                    <video controls preload="metadata">
+                        <source src="assests/image/CoachNami/Video2Nami.mp4" type="video/mp4">
+                    </video>
+                    <span>02 — VIDEO EDITING</span>
+                </div>
+
+                <div class="nami-video">
+                    <video controls preload="metadata">
+                        <source src="assests/image/CoachNami/Video3Nami.mp4" type="video/mp4">
+                    </video>
+                    <span>03 — VIDEO EDITING</span>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <div class="nami-lightbox" id="namiLightbox">
+        <button class="nami-close" onclick="closeNamiImage()">×</button>
+        <img id="namiFullImage" src="" alt="Full-size graphic">
+    </div>
+
+</body>
+</html>

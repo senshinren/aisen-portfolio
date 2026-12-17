@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. M | Aisen Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="drm-showcase">
+
+    <a href="index.html" class="drm-back">
+    ← BACK TO PROFILE
+    </a>
+
+    <div class="drm-heading">
+        <span>SELECTED CLIENT PROJECT</span>
+        <h1>DR. M<span>.</span></h1>
+        <p>WEBSITE DESIGN • FUNNEL • AUTOMATION</p>
+    </div>
+
+    <div class="drm-collage">
+
+        <div class="drm-poster">
+            <img src="assests\image\Dr.M-Graphics.png"
+                 alt="Dr. M Main Project Poster">
+        </div>
+
+        <div class="drm-shots">
+            <img src="assests/image/DR.M/Automation1.png" class="shot s1" alt="Automation 1">
+            <img src="assests/image/DR.M/Automation2.png" class="shot s2" alt="Automation 2">
+            <img src="assests/image/DR.M/Automation3.png" class="shot s3" alt="Automation 3">
+            <img src="assests/image/DR.M/Automation4.png" class="shot s4" alt="Automation 4">
+            <img src="assests/image/DR.M/Automation5.png" class="shot s5" alt="Automation 5">
+            <img src="assests/image/DR.M/Automation6.png" class="shot s6" alt="Automation 6">
+            <img src="assests/image/DR.M/Automation7.png" class="shot s7" alt="Automation 7">
+            <img src="assests/image/DR.M/Automation8.png" class="shot s8" alt="Automation 8">
+            <img src="assests/image/DR.M/Automation9.png" class="shot s9" alt="Automation 9">
+            <img src="assests/image/DR.M/Automation10.png" class="shot s10" alt="Automation 10">
+            <img src="assests/image/DR.M/Automation11.png" class="shot s11" alt="Automation 11">
+        </div>
+
+    </div>
+
+    <div class="drm-footer">
+        <span>01 — AUTOMATION WORKFLOWS</span>
+        <span>02 — DIGITAL SOLUTIONS</span>
+        <span>03 — GOHIGHLEVEL</span>
+    </div>
+
+</section>
+
+<div class="drm-lightbox" id="drmLightbox">
+    <button class="drm-close" onclick="closeDrmImage()">×</button>
+    <img id="drmFullImage" src="" alt="Full-size automation screenshot">
+</div>
+
+
+<script>
+const drmLightbox = document.getElementById("drmLightbox");
+const drmFullImage = document.getElementById("drmFullImage");
+
+// Click main poster
+document.querySelectorAll(".drm-poster img, .drm-shots .shot")
+.forEach(img => {
+    img.addEventListener("click", function() {
+        drmFullImage.src = this.src;
+        drmLightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+    });
+});
+
+// Close button
+function closeDrmImage() {
+    drmLightbox.classList.remove("active");
+    drmFullImage.src = "";
+    document.body.style.overflow = "";
+}
+
+// Click outside image
+drmLightbox.addEventListener("click", function(e) {
+    if (e.target === drmLightbox) {
+        closeDrmImage();
+    }
+});
+
+// Escape key
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeDrmImage();
+    }
+});
+</script>
+
+
+</body>
+</html>

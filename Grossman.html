@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jason Grossman | AISEN Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #080808;
+            color: #fff;
+        }
+
+        .grossman-page {
+            min-height: 100vh;
+            padding: 60px 7%;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 80% 10%, rgba(150, 0, 30, 0.16), transparent 35%),
+                #080808;
+        }
+
+        .grossman-back {
+            display: inline-block;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 55px;
+            transition: 0.3s;
+        }
+
+        .grossman-back:hover {
+            color: #e50932;
+        }
+
+        .grossman-header {
+            margin-bottom: 55px;
+        }
+
+        .grossman-eyebrow {
+            color: #e50932;
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .grossman-header h1 {
+            font-size: clamp(42px, 7vw, 85px);
+            font-weight: 800;
+            line-height: 0.95;
+            letter-spacing: -3px;
+            margin: 0;
+        }
+
+        .grossman-header h1 span {
+            color: #e50932;
+        }
+
+        .grossman-header p {
+            color: #999;
+            font-size: 14px;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        .grossman-section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .grossman-section-title h2 {
+            font-size: 19px;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .grossman-section-title span {
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .grossman-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .grossman-item {
+            overflow: hidden;
+            background: #151515;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 5px;
+            position: relative;
+        }
+
+      .grossman-item {
+    overflow: hidden;
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.grossman-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+        .grossman-item:hover img {
+            transform: scale(1.04);
+            filter: brightness(1.08);
+        }
+
+        .grossman-video-section {
+            margin-top: 100px;
+            padding: 55px 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.025);
+        }
+
+        .grossman-video-section h2 {
+            font-size: 28px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .grossman-video-section h2 span {
+            color: #e50932;
+        }
+
+        .grossman-video-section p {
+            color: #888;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .grossman-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.94);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99999;
+            transition: 0.3s ease;
+            cursor: zoom-out;
+        }
+
+        .grossman-lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .grossman-lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .grossman-close {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            color: white;
+            font-size: 42px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .grossman-footer {
+            text-align: center;
+            color: #555;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 900px) {
+            .grossman-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grossman-page {
+                padding: 35px 5%;
+            }
+
+            .grossman-back {
+                margin-bottom: 40px;
+            }
+
+            .grossman-gallery {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .grossman-header h1 {
+                letter-spacing: -2px;
+            }
+
+            .grossman-video-section {
+                padding: 40px 15px;
+            }
+
+            .grossman-lightbox {
+                padding: 15px;
+            }
+
+            .grossman-lightbox img {
+                max-width: 100%;
+            }
+
+            .grossman-close {
+                top: 15px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="grossman-page">
+
+        <a href="index.html" class="grossman-back">← BACK TO PORTFOLIO</a>
+
+        <header class="grossman-header">
+            <span class="grossman-eyebrow">VIDEO EDITING • THUMBNAIL DESIGN</span>
+            <h1>JASON<br>GROSSMAN<span>.</span></h1>
+            <p>
+                A collection of thumbnail designs created for Jason Grossman.
+            </p>
+        </header>
+
+        <section class="grossman-work">
+
+            <div class="grossman-section-title">
+                <h2>THUMBNAIL DESIGNS</h2>
+                <span>12 CREATIVE WORKS</span>
+            </div>
+
+            <div class="grossman-gallery">
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (1).png" alt="Grossman Thumbnail 1" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (2).png" alt="Grossman Thumbnail 2" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (3).png" alt="Grossman Thumbnail 3" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (4).png" alt="Grossman Thumbnail 4" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (5).png" alt="Grossman Thumbnail 5" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (6).png" alt="Grossman Thumbnail 6" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (7).png" alt="Grossman Thumbnail 7" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (8).png" alt="Grossman Thumbnail 8" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (9).png" alt="Grossman Thumbnail 9" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (10).png" alt="Grossman Thumbnail 10" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests/image/Grossman/JASON GROSSMAN THUMBNAILS!! (11).png" alt="Grossman Thumbnail 11" onclick="openGrossmanImage(this)">
+                </div>
+
+                <div class="grossman-item">
+                    <img src="assests\image\Grossman\JASON GROSSMAN THUMBNAILS!!(12).png" alt="Grossman Thumbnail 12" onclick="openGrossmanImage(this)">
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="grossman-video-section">
+            <h2>VIDEO EDITING<span>.</span></h2>
+            <p>MORE VIDEO PROJECTS COMING SOON</p>
+        </section>
+
+        <footer class="grossman-footer">
+            © 2026 AISEN. ALL RIGHTS RESERVED.
+        </footer>
+
+    </main>
+
+    <!-- IMAGE LIGHTBOX -->
+    <div class="grossman-lightbox" id="grossmanLightbox" onclick="closeGrossmanImage()">
+        <span class="grossman-close">&times;</span>
+        <img id="grossmanPreview" src="" alt="Grossman Preview">
+    </div>
+
+    <script>
+        function openGrossmanImage(img) {
+            const lightbox = document.getElementById("grossmanLightbox");
+            const preview = document.getElementById("grossmanPreview");
+
+            preview.src = img.src;
+            preview.alt = img.alt;
+            lightbox.classList.add("active");
+        }
+
+        function closeGrossmanImage() {
+            document.getElementById("grossmanLightbox").classList.remove("active");
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeGrossmanImage();
+            }
+        });
+    </script>
+
+</body>
+</html>

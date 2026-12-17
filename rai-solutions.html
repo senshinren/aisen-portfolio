@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAI Solutions | Aisen Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 60px 8%;
+        }
+
+        .back-btn {
+            display: inline-block;
+            color: #aaa;
+            text-decoration: none;
+            margin-bottom: 50px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+        }
+
+        .eyebrow {
+            color: #888;
+            letter-spacing: 4px;
+            font-size: 12px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 7vw, 80px);
+            margin: 15px 0;
+        }
+
+        h1 span {
+            color: #aaa;
+        }
+
+        .description {
+            color: #999;
+            line-height: 1.7;
+            margin-bottom: 55px;
+        }
+
+        .gallery-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .gallery-heading h2 {
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .gallery-heading span {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 65px;
+        }
+
+        .gallery-grid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: translateY(-6px);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 35px 5%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back-btn">← BACK TO PORTFOLIO</a>
+
+    <header>
+        <span class="eyebrow">SELECTED CREATIVE WORK</span>
+        <h1>RAI SOLUTIONS<span>.</span></h1>
+        <p class="description">
+            Graphic Design, Social Media Creatives, and Carousel Designs.
+        </p>
+    </header>
+
+    <section>
+        <div class="gallery-heading">
+            <h2>STATIC GRAPHICS</h2>
+            <span>01 — 03</span>
+        </div>
+
+        <div class="gallery-grid">
+            <img src="./assests/image/Rai%20Solution/rai-graphic-01.webp.png" alt="RAI Graphic 01">
+            <img src="./assests/image/Rai%20Solution/rai-graphic-02.webp.png" alt="RAI Graphic 02">
+            <img src="./assests/image/Rai%20Solution/rai-graphic-03.webp.png" alt="RAI Graphic 03">
+        </div>
+    </section>
+
+    <section>
+        <div class="gallery-heading">
+            <h2>CAROUSEL DESIGNS</h2>
+            <span>04 — 06</span>
+        </div>
+
+        <div class="gallery-grid">
+            <img src="./assests/image/Rai%20Solution/rai-graphic-04.webp.png" alt="RAI Carousel 01">
+            <img src="./assests/image/Rai%20Solution/rai-graphic-05.webp.png" alt="RAI Carousel 02">
+            <img src="./assests/image/Rai%20Solution/rai-graphic-06.webp.png" alt="RAI Carousel 03">
+        </div>
+    </section>
+
+</body>
+</html>

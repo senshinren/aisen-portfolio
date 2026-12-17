@@ -1,0 +1,880 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalok Limited | Aisen Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #c91424;
+            --bg: #080808;
+            --card: #111111;
+            --gray: #888;
+            --border: #292929;
+            --white: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        .back-link {
+            color: #aaa;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: var(--red);
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 100px 7% 75px;
+            background: linear-gradient(120deg, #1c1112, #080808 70%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(45px, 8vw, 90px);
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--red);
+        }
+
+        .hero p {
+            color: #999;
+            max-width: 550px;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 45px;
+            margin-top: 40px;
+        }
+
+        .stat h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 35px;
+            color: var(--red);
+        }
+
+        .stat p {
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* MAIN CONTENT */
+
+        .container {
+            padding: 80px 7%;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(30px, 5vw, 48px);
+        }
+
+        .section-heading h2 span {
+            color: var(--red);
+        }
+
+        .section-heading p {
+            color: var(--gray);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* VIDEO GRID */
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+            transition: .35s;
+            min-width: 0;
+        }
+
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--red);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #191919;
+            overflow: hidden;
+        }
+
+        .video-thumbnail video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,.20);
+            transition: .3s;
+        }
+
+        .play-icon {
+            width: 55px;
+            height: 55px;
+            border: 1px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            padding-left: 4px;
+            background: rgba(0,0,0,.4);
+        }
+
+        .video-card:hover .play-overlay {
+            background: rgba(201,20,36,.25);
+        }
+
+        .video-info {
+            padding: 20px 22px;
+        }
+
+        .video-info h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 21px;
+            margin-bottom: 5px;
+        }
+
+        .video-info p {
+            color: var(--gray);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        /* GRAPHICS GRID */
+
+        .graphics-section {
+            border-top: 1px solid var(--border);
+            padding-top: 70px;
+            margin-top: 30px;
+        }
+
+        .graphics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .graphic-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+            transition: .35s;
+            min-width: 0;
+        }
+
+        .graphic-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--red);
+        }
+
+        .graphic-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            position: relative;
+            overflow: hidden;
+            background: #191919;
+        }
+
+        .graphic-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: .4s;
+        }
+
+        .graphic-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .graphic-info {
+            padding: 16px;
+        }
+
+        .graphic-info h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 17px;
+        }
+
+        .graphic-info p {
+            font-size: 9px;
+            color: var(--gray);
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* LIGHTBOX */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,.94);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            width: 100%;
+            max-width: 1050px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox video {
+            display: none;
+            width: 100%;
+            max-height: 75vh;
+            background: #000;
+        }
+
+        .lightbox img {
+            display: none;
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .lightbox video.show,
+        .lightbox img.show {
+            display: block;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            right: 0;
+            top: -45px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .close-lightbox:hover {
+            color: var(--red);
+        }
+
+        .lightbox-title {
+            color: white;
+            margin-top: 15px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 7%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--gray);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        footer span {
+            color: var(--red);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .graphics-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 20px 6%;
+            }
+
+            .hero {
+                padding: 75px 6% 55px;
+            }
+
+            .container {
+                padding: 60px 6%;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .graphics-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .hero-stats {
+                gap: 25px;
+            }
+
+            .stat h2 {
+                font-size: 28px;
+            }
+
+            .lightbox {
+                padding: 15px;
+            }
+
+            .lightbox video {
+                max-height: 65vh;
+            }
+        }
+
+        .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #aaa;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: .3s ease;
+}
+
+.back-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #444;
+    border-radius: 50%;
+    font-size: 20px;
+    transition: .3s ease;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+.back-link:hover .back-icon {
+    background: var(--red);
+    border-color: var(--red);
+    transform: translateX(-4px);
+}
+
+            
+/* FORCE HORIZONTAL INFINITE GRAPHICS LOOP */
+
+.graphics-section {
+    overflow: hidden !important;
+    width: 100%;
+}
+
+.graphics-track {
+    width: 100%;
+    overflow: hidden;
+}
+
+.graphics-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: max-content !important;
+    gap: 0 !important;
+    animation: graphicsLoop 35s linear infinite !important;
+    will-change: transform;
+}
+
+.graphics-group {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    gap: 20px;
+    padding-right: 20px;
+}
+
+.graphic-card {
+    flex: 0 0 260px !important;
+    width: 260px !important;
+    min-width: 260px !important;
+}
+
+.graphics-track:hover .graphics-grid {
+    animation-play-state: paused !important;
+}
+
+@keyframes graphicsLoop {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 600px) {
+    .graphic-card {
+        flex-basis: 210px !important;
+        width: 210px !important;
+        min-width: 210px !important;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">AISEN<span>.</span></a>
+
+        <a href="index.html#portfolio" class="back-link">
+            ← BACK TO PORTFOLIO
+        </a>
+    </nav>
+
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+        <div class="eyebrow">FEATURED CLIENT PROJECT</div>
+
+        <h1>JALOK <span>LIMITED.</span></h1>
+
+        <p>
+            A collection of creative AI video editing, UGC content,
+            and AI-generated graphics showcasing visual storytelling
+            and digital creativity.
+        </p>
+
+        <div class="hero-stats">
+
+            <div class="stat">
+                <h2>08</h2>
+                <p>VIDEO PROJECTS</p>
+            </div>
+
+            <div class="stat">
+                <h2>08</h2>
+                <p>AI GRAPHICS</p>
+            </div>
+
+        </div>
+
+    </header>
+
+<section class="graphics-section">
+    <div class="section-heading">
+        <div class="eyebrow">CREATIVE DESIGN</div>
+        <h2>AI <span>GRAPHICS.</span></h2>
+        <p>Explore the AI-generated visual designs.</p>
+    </div>
+
+    <div class="graphics-track">
+        <div class="graphics-grid" id="graphicsGrid"></div>
+    </div>
+</section>
+
+
+    <!-- VIDEO PROJECTS -->
+
+    <main class="container">
+
+        <section>
+
+            <div class="section-heading">
+                <div class="eyebrow">VIDEO PORTFOLIO</div>
+                <h2>AI VIDEO & UGC <span>CONTENT.</span></h2>
+                <p>Click any video to watch the full project.</p>
+            </div>
+
+            <div class="video-grid" id="videoGrid"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LIGHTBOX / POPUP -->
+
+    <div class="lightbox" id="lightbox">
+
+        <div class="lightbox-content">
+
+            <button class="close-lightbox"
+                    id="closeLightbox"
+                    aria-label="Close preview">
+                &times;
+            </button>
+
+            <video id="popupVideo"
+                   controls
+                   playsinline
+                   preload="metadata">
+            </video>
+
+            <img id="popupImage" alt="AI Graphic Preview">
+
+            <div class="lightbox-title" id="lightboxTitle"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        DESIGNED & CREATED BY <span>AISEN.</span>
+        <br><br>
+        © 2026 ALL RIGHTS RESERVED.
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const videoGrid = document.getElementById("videoGrid");
+        const graphicsGrid = document.getElementById("graphicsGrid");
+
+        const lightbox = document.getElementById("lightbox");
+        const popupVideo = document.getElementById("popupVideo");
+        const popupImage = document.getElementById("popupImage");
+        const lightboxTitle = document.getElementById("lightboxTitle");
+
+        const closeLightbox = document.getElementById("closeLightbox");
+
+
+        // VIDEO FILES
+
+        const videos = [
+            "Video1.mp4",
+            "Video2.mp4",
+            "Video3.mp4",
+            "Video4.mp4",
+            "Video5.mp4",
+            "Video6.mp4",
+            "Video7.mp4",
+            "Video8.mp4"
+        ];
+
+
+        // GRAPHICS FILES
+
+                const graphics = [
+            "Graphics1.png",
+            "Graphics2.png",
+            "Graphics3.png",
+            "Graphics4.png",
+            "Graphics5.png",
+            "Graphics6.jpg",
+            "Graphics7.png",
+            "Graphics8.png"
+        ];
+
+
+        // CREATE VIDEO CARDS
+
+        videos.forEach((file, index) => {
+
+            const path = "./assests/jalokVideos/" + file;
+
+            const card = document.createElement("article");
+
+            card.className = "video-card";
+
+            card.innerHTML = `
+                <div class="video-thumbnail">
+
+                    <video src="${path}"
+                           muted
+                           playsinline
+                           preload="none">
+                    </video>
+
+                    <div class="play-overlay">
+                        <div class="play-icon">▶</div>
+                    </div>
+
+                </div>
+
+                <div class="video-info">
+                    <h3>Video Project ${index + 1}</h3>
+                    <p>AI VIDEO EDITING & UGC CONTENT</p>
+                </div>
+            `;
+
+            card.addEventListener("click", () => {
+                openVideo(path, "VIDEO PROJECT " + (index + 1));
+            });
+
+            videoGrid.appendChild(card);
+
+        });
+
+
+        // CREATE GRAPHIC CARDS
+
+        
+// CREATE GRAPHIC CARDS - INFINITE LOOP
+
+graphicsGrid.innerHTML = "";
+
+for (let groupIndex = 0; groupIndex < 2; groupIndex++) {
+    const group = document.createElement("div");
+    group.className = "graphics-group";
+
+    graphics.forEach((file, index) => {
+        const path = "./assests/jalokGraphics/" + file;
+
+        const card = document.createElement("article");
+        card.className = "graphic-card";
+
+        card.innerHTML = `
+            <div class="graphic-image">
+                <img src="${path}"
+                     alt="Jalok AI Graphic ${index + 1}">
+            </div>
+
+            <div class="graphic-info">
+                <h3>AI Graphic ${index + 1}</h3>
+                <p>AI CREATIVE DESIGN</p>
+            </div>
+        `;
+
+        card.addEventListener("click", () => {
+            openImage(path, "AI GRAPHIC " + (index + 1));
+        });
+
+        group.appendChild(card);
+    });
+
+    graphicsGrid.appendChild(group);
+}
+
+
+
+        // OPEN VIDEO POPUP
+
+        
+
+function openVideo(path, title) {
+
+    // Reset image preview
+    popupImage.classList.remove("show");
+    popupImage.removeAttribute("src");
+
+    // Stop previous video
+    popupVideo.pause();
+    popupVideo.removeAttribute("src");
+    popupVideo.classList.add("show");
+
+    // Set popup information
+    lightboxTitle.textContent = title;
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+
+    // Remove previous event handlers
+    popupVideo.onloadedmetadata = null;
+    popupVideo.onerror = null;
+
+    // Listen for video metadata
+    popupVideo.onloadedmetadata = function () {
+        console.log("Video loaded:", title);
+        console.log("Duration:", popupVideo.duration);
+
+        popupVideo.play().catch(error => {
+            console.log("Playback requires manual play:", error);
+        });
+    };
+
+    // Listen for loading errors
+    popupVideo.onerror = function () {
+        console.error("Video error:", popupVideo.error);
+        console.error("Video path:", popupVideo.currentSrc);
+
+        lightboxTitle.textContent = title + " - Unable to load";
+    };
+
+    // Resolve correct file path
+    const videoURL = new URL(path, window.location.href).href;
+
+    console.log("Loading video:", videoURL);
+
+    // Load video LAST
+    popupVideo.src = videoURL;
+    popupVideo.load();
+}
+
+
+
+        // OPEN IMAGE POPUP
+
+        function openImage(path, title) {
+
+            popupVideo.pause();
+            popupVideo.removeAttribute("src");
+            popupVideo.load();
+
+            popupVideo.classList.remove("show");
+
+            popupImage.src = path;
+            popupImage.classList.add("show");
+
+            lightboxTitle.textContent = title;
+
+            lightbox.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        // CLOSE POPUP
+
+        function closePreview() {
+
+            lightbox.classList.remove("active");
+
+            popupVideo.pause();
+            popupVideo.removeAttribute("src");
+            popupVideo.load();
+
+            popupImage.classList.remove("show");
+            popupImage.src = "";
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        closeLightbox.addEventListener("click", closePreview);
+
+
+        // CLOSE WHEN CLICKING OUTSIDE CONTENT
+
+        lightbox.addEventListener("click", (event) => {
+
+            if (event.target === lightbox) {
+                closePreview();
+            }
+
+        });
+
+
+        // CLOSE USING ESCAPE KEY
+
+        document.addEventListener("keydown", (event) => {
+
+            if (event.key === "Escape" && lightbox.classList.contains("active")) {
+                closePreview();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
